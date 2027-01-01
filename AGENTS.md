@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Kova frontend architecture
+- Preserve imported feature modules, `/api/v1` contracts, generated OpenAPI types and business validations; the external FastAPI service is not part of this project.
+- The Lovable TanStack Start shell hosts the imported client-only React studio; keep browser-dependent routes client-rendered and source-compatible strict TypeScript settings.
+- Use HeroUI v3 and its local documentation for UI; retain existing TanStack Router, Query and Table versions pinned by the hosting template.
+- Keep daily navigation to Publicaciones, Nueva publicación and Configuración; expose legacy tools contextually without introducing stock gates in publication flows.

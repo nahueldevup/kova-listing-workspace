@@ -1,0 +1,37 @@
+{
+  "source": "https://github.com/nahueldevup/markeplace-tool",
+  "commit": "4c4814d",
+  "scope": "frontend only",
+  "capabilities": [
+    {
+      "capability": "frontend routes and interactions",
+      "source": "frontend/",
+      "outcome": "import and redesign",
+      "status": "verified",
+      "next_action": "Live data operations require reachable existing API"
+    },
+    {
+      "capability": "API contracts and generated OpenAPI types",
+      "source": "frontend/src/lib/api",
+      "outcome": "preserve byte-for-byte",
+      "status": "verified",
+      "next_action": "Generated schema, exported types and all endpoint modules match source byte-for-byte"
+    },
+    {
+      "capability": "backend, database, auth, storage, providers and records",
+      "source": "external FastAPI backend",
+      "outcome": "excluded by explicit user instruction; no migration or mock records",
+      "status": "excluded",
+      "next_action": "live verification requires reachable existing API"
+    }
+  ],
+  "verification": {
+    "tests": "32 passed",
+    "lint": "passed",
+    "production_build": "passed",
+    "platform_typecheck": "build OK",
+    "browser": "desktop 1280x1800 and mobile 390x844; navigation, filters, retry, all major routes, dark mode",
+    "live_backend": "unavailable; no data imported or fabricated",
+    "hosting_adaptation": "Existing frontend modules hosted in client-rendered Lovable TanStack Start shell; original Vite SPA entry replaced only for platform hosting"
+  }
+}

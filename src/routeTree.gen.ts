@@ -10,33 +10,168 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BitacoraRouteImport } from './routes/bitacora'
+import { Route as ConfiguracionRouteImport } from './routes/configuracion'
+import { Route as ImagenesRouteImport } from './routes/imagenes'
+import { Route as StockRouteImport } from './routes/stock'
+import { Route as CatalogoIndexRouteImport } from './routes/catalogo/index'
+import { Route as PublicacionesIndexRouteImport } from './routes/publicaciones/index'
+import { Route as PublicacionesIdRouteImport } from './routes/publicaciones/$id'
+import { Route as VendedoresIndexRouteImport } from './routes/vendedores/index'
+import { Route as VendedoresSellerIdRouteImport } from './routes/vendedores/$sellerId'
+import { Route as CatalogoProductosProductIdRouteImport } from './routes/catalogo/productos/$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BitacoraRoute = BitacoraRouteImport.update({
+  id: '/bitacora',
+  path: '/bitacora',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfiguracionRoute = ConfiguracionRouteImport.update({
+  id: '/configuracion',
+  path: '/configuracion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ImagenesRoute = ImagenesRouteImport.update({
+  id: '/imagenes',
+  path: '/imagenes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StockRoute = StockRouteImport.update({
+  id: '/stock',
+  path: '/stock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogoIndexRoute = CatalogoIndexRouteImport.update({
+  id: '/catalogo/',
+  path: '/catalogo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicacionesIndexRoute = PublicacionesIndexRouteImport.update({
+  id: '/publicaciones/',
+  path: '/publicaciones/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicacionesIdRoute = PublicacionesIdRouteImport.update({
+  id: '/publicaciones/$id',
+  path: '/publicaciones/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendedoresIndexRoute = VendedoresIndexRouteImport.update({
+  id: '/vendedores/',
+  path: '/vendedores/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VendedoresSellerIdRoute = VendedoresSellerIdRouteImport.update({
+  id: '/vendedores/$sellerId',
+  path: '/vendedores/$sellerId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogoProductosProductIdRoute =
+  CatalogoProductosProductIdRouteImport.update({
+    id: '/catalogo/productos/$productId',
+    path: '/catalogo/productos/$productId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bitacora': typeof BitacoraRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/imagenes': typeof ImagenesRoute
+  '/stock': typeof StockRoute
+  '/publicaciones/$id': typeof PublicacionesIdRoute
+  '/vendedores/$sellerId': typeof VendedoresSellerIdRoute
+  '/catalogo/': typeof CatalogoIndexRoute
+  '/publicaciones/': typeof PublicacionesIndexRoute
+  '/vendedores/': typeof VendedoresIndexRoute
+  '/catalogo/productos/$productId': typeof CatalogoProductosProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bitacora': typeof BitacoraRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/imagenes': typeof ImagenesRoute
+  '/stock': typeof StockRoute
+  '/publicaciones/$id': typeof PublicacionesIdRoute
+  '/vendedores/$sellerId': typeof VendedoresSellerIdRoute
+  '/catalogo': typeof CatalogoIndexRoute
+  '/publicaciones': typeof PublicacionesIndexRoute
+  '/vendedores': typeof VendedoresIndexRoute
+  '/catalogo/productos/$productId': typeof CatalogoProductosProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bitacora': typeof BitacoraRoute
+  '/configuracion': typeof ConfiguracionRoute
+  '/imagenes': typeof ImagenesRoute
+  '/stock': typeof StockRoute
+  '/publicaciones/$id': typeof PublicacionesIdRoute
+  '/vendedores/$sellerId': typeof VendedoresSellerIdRoute
+  '/catalogo/': typeof CatalogoIndexRoute
+  '/publicaciones/': typeof PublicacionesIndexRoute
+  '/vendedores/': typeof VendedoresIndexRoute
+  '/catalogo/productos/$productId': typeof CatalogoProductosProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/bitacora'
+    | '/configuracion'
+    | '/imagenes'
+    | '/stock'
+    | '/publicaciones/$id'
+    | '/vendedores/$sellerId'
+    | '/catalogo/'
+    | '/publicaciones/'
+    | '/vendedores/'
+    | '/catalogo/productos/$productId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/bitacora'
+    | '/configuracion'
+    | '/imagenes'
+    | '/stock'
+    | '/publicaciones/$id'
+    | '/vendedores/$sellerId'
+    | '/catalogo'
+    | '/publicaciones'
+    | '/vendedores'
+    | '/catalogo/productos/$productId'
+  id:
+    | '__root__'
+    | '/'
+    | '/bitacora'
+    | '/configuracion'
+    | '/imagenes'
+    | '/stock'
+    | '/publicaciones/$id'
+    | '/vendedores/$sellerId'
+    | '/catalogo/'
+    | '/publicaciones/'
+    | '/vendedores/'
+    | '/catalogo/productos/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BitacoraRoute: typeof BitacoraRoute
+  ConfiguracionRoute: typeof ConfiguracionRoute
+  ImagenesRoute: typeof ImagenesRoute
+  StockRoute: typeof StockRoute
+  PublicacionesIdRoute: typeof PublicacionesIdRoute
+  VendedoresSellerIdRoute: typeof VendedoresSellerIdRoute
+  CatalogoIndexRoute: typeof CatalogoIndexRoute
+  PublicacionesIndexRoute: typeof PublicacionesIndexRoute
+  VendedoresIndexRoute: typeof VendedoresIndexRoute
+  CatalogoProductosProductIdRoute: typeof CatalogoProductosProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +183,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/bitacora': {
+      id: '/bitacora'
+      path: '/bitacora'
+      fullPath: '/bitacora'
+      preLoaderRoute: typeof BitacoraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/configuracion': {
+      id: '/configuracion'
+      path: '/configuracion'
+      fullPath: '/configuracion'
+      preLoaderRoute: typeof ConfiguracionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/imagenes': {
+      id: '/imagenes'
+      path: '/imagenes'
+      fullPath: '/imagenes'
+      preLoaderRoute: typeof ImagenesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stock': {
+      id: '/stock'
+      path: '/stock'
+      fullPath: '/stock'
+      preLoaderRoute: typeof StockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogo/': {
+      id: '/catalogo/'
+      path: '/catalogo'
+      fullPath: '/catalogo/'
+      preLoaderRoute: typeof CatalogoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/publicaciones/': {
+      id: '/publicaciones/'
+      path: '/publicaciones'
+      fullPath: '/publicaciones/'
+      preLoaderRoute: typeof PublicacionesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/publicaciones/$id': {
+      id: '/publicaciones/$id'
+      path: '/publicaciones/$id'
+      fullPath: '/publicaciones/$id'
+      preLoaderRoute: typeof PublicacionesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendedores/': {
+      id: '/vendedores/'
+      path: '/vendedores'
+      fullPath: '/vendedores/'
+      preLoaderRoute: typeof VendedoresIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/vendedores/$sellerId': {
+      id: '/vendedores/$sellerId'
+      path: '/vendedores/$sellerId'
+      fullPath: '/vendedores/$sellerId'
+      preLoaderRoute: typeof VendedoresSellerIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogo/productos/$productId': {
+      id: '/catalogo/productos/$productId'
+      path: '/catalogo/productos/$productId'
+      fullPath: '/catalogo/productos/$productId'
+      preLoaderRoute: typeof CatalogoProductosProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BitacoraRoute: BitacoraRoute,
+  ConfiguracionRoute: ConfiguracionRoute,
+  ImagenesRoute: ImagenesRoute,
+  StockRoute: StockRoute,
+  PublicacionesIdRoute: PublicacionesIdRoute,
+  VendedoresSellerIdRoute: VendedoresSellerIdRoute,
+  CatalogoIndexRoute: CatalogoIndexRoute,
+  PublicacionesIndexRoute: PublicacionesIndexRoute,
+  VendedoresIndexRoute: VendedoresIndexRoute,
+  CatalogoProductosProductIdRoute: CatalogoProductosProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
