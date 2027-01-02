@@ -52,7 +52,7 @@ export function MarketplacePreview({
   const sellerName = assignment ? assignment.seller_name : 'Vista previa base'
 
   return (
-    <Card className="gap-0 overflow-hidden border border-border bg-surface p-0 shadow-xs">
+    <Card className="marketplace-preview gap-0 overflow-hidden border border-border bg-surface p-0 shadow-xs">
       <div className="flex items-center gap-2 border-b border-border bg-surface-secondary px-3.5 py-2.5">
         <span className="flex items-center gap-1.5 text-xs font-bold">
           <IconEye className="size-4" />
@@ -76,7 +76,7 @@ export function MarketplacePreview({
         </select>
       </div>
 
-      <div className="relative aspect-square bg-surface-secondary">
+      <div className="marketplace-cover relative aspect-square bg-surface-secondary">
         {current ? (
           <button
             type="button"
@@ -100,7 +100,7 @@ export function MarketplacePreview({
           {sheet.condition || 'Condición sin definir'}
         </span>
         {photos.length > 1 ? (
-          <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-black/45 px-2 py-1">
+          <div className="marketplace-photo-dots absolute bottom-2 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full px-2 py-1">
             {photos.map((photo, index) => (
               <button
                 key={photo.id}
@@ -108,7 +108,7 @@ export function MarketplacePreview({
                 aria-label={`Ver foto ${index + 1}`}
                 onClick={() => setPhotoIndex(index)}
                 className={`size-1.5 cursor-pointer rounded-full ${
-                  index === safeIndex ? 'bg-white' : 'bg-white/45'
+                  index === safeIndex ? 'marketplace-dot-active' : 'marketplace-dot'
                 }`}
               />
             ))}
@@ -126,7 +126,7 @@ export function MarketplacePreview({
           {location}
         </p>
         <div className="flex gap-1.5">
-          <span className="flex-[1.4] rounded-lg bg-[#1877F2] py-1.5 text-center text-xs font-semibold text-white">
+          <span className="marketplace-message flex-[1.4] rounded-lg py-1.5 text-center text-xs font-semibold">
             Enviar mensaje
           </span>
           <span className="flex-1 rounded-lg border border-border bg-surface-secondary py-1.5 text-center text-xs font-semibold text-foreground">
@@ -138,9 +138,12 @@ export function MarketplacePreview({
             <b>Talles:</b> {formatSizesSummary(sheet.sizes)}
           </p>
         ) : null}
-        <p className="max-h-28 overflow-auto border-t border-border pt-2 text-[12.5px] leading-snug whitespace-pre-line">
-          {description}
-        </p>
+        <details className="marketplace-description border-t border-border pt-2">
+          <summary className="cursor-pointer text-xs font-semibold text-muted">
+            Descripción completa
+          </summary>
+          <p className="mt-2 text-[12.5px] leading-snug whitespace-pre-line">{description}</p>
+        </details>
         {tags.length > 0 ? (
           <div className="flex flex-wrap gap-1">
             {tags.slice(0, 8).map((tag) => (
@@ -178,7 +181,7 @@ export function SellersSummaryCard({
   const total = assignments.length
 
   return (
-    <Card className="gap-3 border border-border bg-surface p-4 shadow-xs">
+    <Card className="studio-sellers-summary gap-3 border border-border bg-surface p-4 shadow-xs">
       <div className="flex items-center gap-2">
         <IconUsers className="size-4 text-muted" />
         <h3 className="text-sm font-bold">Vendedores</h3>
