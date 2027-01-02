@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query'
 import { useRef, useState } from 'react'
 import {
   IconCheck,
+  IconClipboardList,
   IconCopy,
   IconDownload,
   IconImage,
@@ -253,7 +254,7 @@ export function PhotoPoolCard({
   }
 
   return (
-    <Card className="studio-photo-pool gap-4 border border-border bg-surface p-5 shadow-xs">
+    <Card className="gap-4 border border-border bg-surface p-5 shadow-xs">
       <div className="flex flex-wrap items-center gap-2">
         <span className="flex size-7 items-center justify-center rounded-lg bg-surface-secondary text-muted">
           <IconShieldCheck className="size-4" />
@@ -271,7 +272,7 @@ export function PhotoPoolCard({
       <fieldset
         aria-label="Zona de carga de fotos"
         className={`flex flex-wrap items-center gap-3 rounded-xl border-[1.5px] border-dashed p-4 transition-colors ${
-          isDragging ? 'border-accent bg-accent-soft' : 'border-border bg-surface-secondary'
+          isDragging ? 'border-accent bg-accent-soft' : 'border-accent/40 bg-accent-soft/40'
         }`}
         onDragOver={(event) => {
           event.preventDefault()
@@ -317,7 +318,12 @@ export function PhotoPoolCard({
         </p>
       ) : null}
 
-      {poolImages.length > 0 || poolUploads.length > 0 ? (
+      {poolImages.length === 0 && poolUploads.length === 0 ? (
+        <div className="flex items-center gap-2 rounded-xl border border-dashed border-border px-4 py-5 text-sm text-muted">
+          <IconClipboardList className="size-4" />
+          Todavía no hay fotos en el pool. Subí, arrastrá o pegá con Ctrl+V.
+        </div>
+      ) : (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-2.5">
           {poolImages.map((image, index) => (
             <PoolPhoto
@@ -368,7 +374,7 @@ export function PhotoPoolCard({
             </div>
           ))}
         </div>
-      ) : null}
+      )}
     </Card>
   )
 }

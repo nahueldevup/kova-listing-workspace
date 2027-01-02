@@ -91,23 +91,6 @@ describe('Editor estilo Marketplace (/publicaciones/$id)', () => {
     expect(await screen.findByText('Ficha base del producto')).toBeInTheDocument()
     expect(screen.getByText('Pool de fotos limpias')).toBeInTheDocument()
     expect(screen.getByText('Vista Marketplace')).toBeInTheDocument()
-    const productSection = screen.getByRole('button', { name: 'Producto Adidas Samba OG' })
-    expect(productSection).toHaveAttribute('aria-expanded', 'true')
-    await user.click(productSection)
-    expect(productSection).toHaveAttribute('aria-expanded', 'false')
-    expect(screen.getByRole('button', { name: /Fotos 1 foto/ })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    )
-    await user.click(productSection)
-    expect(screen.getByLabelText('Nombre / modelo')).toHaveValue('Adidas Samba OG')
-    const sellersSection = screen.getByRole('button', {
-      name: 'Vendedores y versiones 0 asignados · 2 disponibles',
-    })
-    expect(sellersSection).toHaveAttribute('aria-expanded', 'false')
-    await user.click(sellersSection)
-    expect(screen.getByRole('button', { name: 'Asignar más' })).toBeVisible()
-    await user.click(sellersSection)
     // Verifica que no haya rastros del editor legacy.
     expect(screen.queryByText('Producto del catálogo')).not.toBeInTheDocument()
     expect(screen.queryByText('Comparativa de variantes')).not.toBeInTheDocument()

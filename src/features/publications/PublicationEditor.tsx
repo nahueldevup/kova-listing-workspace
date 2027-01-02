@@ -1,10 +1,9 @@
-import { Accordion, Alert, Button, Chip } from '@heroui/react'
+import { Alert, Button, Chip } from '@heroui/react'
 import { useMutation } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   IconCheck,
-  IconChevronDown,
   IconChevronLeft,
   IconClock,
   IconTrash,
@@ -23,35 +22,6 @@ import { MarketplacePreview, type PreviewTarget, SellersSummaryCard } from './Ma
 import { PhotoPoolCard } from './PhotoPoolCard'
 import { computeAssignmentAlerts, isEmptyDraft } from './similarity'
 import { usePhotoUploads } from './usePhotoUploads'
-
-function StudioSection({
-  id,
-  title,
-  summary,
-  children,
-}: {
-  id: string
-  title: string
-  summary: string
-  children: ReactNode
-}) {
-  return (
-    <Accordion.Item id={id} className="studio-section">
-      <Accordion.Heading>
-        <Accordion.Trigger className="studio-section-trigger">
-          <span className="studio-section-title">{title}</span>
-          <span className="studio-section-summary">{summary}</span>
-          <Accordion.Indicator>
-            <IconChevronDown className="size-4" />
-          </Accordion.Indicator>
-        </Accordion.Trigger>
-      </Accordion.Heading>
-      <Accordion.Panel>
-        <Accordion.Body className="studio-section-body">{children}</Accordion.Body>
-      </Accordion.Panel>
-    </Accordion.Item>
-  )
-}
 
 export function PublicationEditor({
   publication,
@@ -183,8 +153,8 @@ export function PublicationEditor({
   }
 
   return (
-    <div className="publication-studio compact-studio flex flex-col gap-4">
-      <div className="studio-header flex flex-wrap items-center gap-2.5">
+    <div className="publication-studio flex flex-col gap-6">
+      <div className="flex flex-wrap items-center gap-2.5">
         <Link
           to="/"
           className="inline-flex items-center gap-1 rounded-xl px-2.5 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-surface hover:text-foreground"
@@ -259,74 +229,21 @@ export function PublicationEditor({
         </Alert>
       ) : null}
 
-      <div className="studio-columns compact-studio-columns">
-        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: área desplazable accesible con teclado. */}
-        <section className="studio-editing-pane" aria-label="Edición de publicación" tabIndex={0}>
-          <Accordion
-            allowsMultipleExpanded
-            hideSeparator
-            className="studio-sections"
-            defaultExpandedKeys={
-              publication.assignments.length > 0
-                ? ['product', 'photos', 'sellers']
-                : ['product', 'photos']
-            }
-          >
-            <StudioSection
-              id="product"
-              title="Producto"
-              summary={draft.name.trim() || 'Nombre, precio y detalles'}
-            >
-              <BaseSheetCard draft={draft} onChange={handleDraftChange} />
-            </StudioSection>
-            <StudioSection
-              id="photos"
-              title="Fotos"
-              summary={`${poolImages.length} foto${poolImages.length === 1 ? '' : 's'}${uploads.items.some((item) => item.assignmentId === null && item.status !== 'error') ? ' · Procesando…' : ' · Arrastrá o pegá imágenes'}`}
-            >
-              <PhotoPoolCard
-                publication={publication}
-                poolImages={poolImages}
-                uploads={uploads.items}
-                onFiles={(files) => uploads.upload(files, null)}
-                onDismissUpload={uploads.dismiss}
-                onChanged={onChanged}
-                notify={notify}
-              />
-            </StudioSection>
-            <StudioSection
-              id="sellers"
-              title="Vendedores y versiones"
-              summary={`${publication.assignments.length} asignados · ${availableCount} disponibles`}
-            >
-              <SellersSummaryCard
-                assignments={publication.assignments}
-                availableCount={availableCount}
-                onAssign={handleOpenAssign}
-              />
-              <AssignedSection
-                publication={publication}
-                poolImages={poolImages}
-                sheet={draft}
-                alerts={alerts}
-                uploads={uploads.items}
-                basePriceChanged={
-                  publication.assignments.length > 0 && draft.basePrice !== referenceBasePrice
-                }
-                onRecalculatedPrices={() => setReferenceBasePrice(draft.basePrice)}
-                onUploadExclusive={(assignmentId, files) => uploads.upload(files, assignmentId)}
-                onPreview={(assignmentId) => {
-                  setPreviewTarget(assignmentId)
-                  previewRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' })
-                }}
-                onAssign={handleOpenAssign}
-                onChanged={onChanged}
-                notify={notify}
-              />
-            </StudioSection>
-          </Accordion>
-        </section>
-        <div ref={previewRef} className="studio-preview-pane">
+      <div className="studio-columns grid items-start gap-5 lg:grid-cols-[minmax(0,1.28fr)_minmax(320px,0.72fr)]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <BaseSheetCard draft={draft} onChange={handleDraftChange} />
+          <PhotoPoolCard
+            publication={publication}
+            poolImages={poolImages}
+            uploads={uploads.items}
+            onFiles={(files) => uploads.upload(files, null)}
+            onDismissUpload={uploads.dismiss}
+            onChanged={onChanged}
+            notify={notify}
+          />
+        </div>
+
+        <div ref={previewRef} className="flex flex-col gap-4 lg:sticky lg:top-6">
           <MarketplacePreview
             sheet={draft}
             images={publication.images}
@@ -334,11 +251,33 @@ export function PublicationEditor({
             target={previewTarget}
             onTargetChange={setPreviewTarget}
           />
-          <p className="studio-preview-note">
-            Vista orientativa · Prepará acá, publicá manualmente en Marketplace.
-          </p>
+          <SellersSummaryCard
+            assignments={publication.assignments}
+            availableCount={availableCount}
+            onAssign={handleOpenAssign}
+          />
         </div>
       </div>
+
+      <AssignedSection
+        publication={publication}
+        poolImages={poolImages}
+        sheet={draft}
+        alerts={alerts}
+        uploads={uploads.items}
+        basePriceChanged={
+          publication.assignments.length > 0 && draft.basePrice !== referenceBasePrice
+        }
+        onRecalculatedPrices={() => setReferenceBasePrice(draft.basePrice)}
+        onUploadExclusive={(assignmentId, files) => uploads.upload(files, assignmentId)}
+        onPreview={(assignmentId) => {
+          setPreviewTarget(assignmentId)
+          previewRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' })
+        }}
+        onAssign={handleOpenAssign}
+        onChanged={onChanged}
+        notify={notify}
+      />
 
       <AssignDrawer
         publication={publication}
